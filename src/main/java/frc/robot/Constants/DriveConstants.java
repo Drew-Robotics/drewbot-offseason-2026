@@ -25,7 +25,7 @@ public class DriveConstants {
         public static final AngularVelocity kVelocityConversionFactor = Units.RadiansPerSecond.of(2*Math.PI/5);
 
         public static final class PID {
-            public static final double kP = 1.5; //duty per module radian. CTRE template kP 100 is V per rotation, ~1.5 here
+            public static final double kP = 1; //duty per module radian. CTRE template kP 100 is V per rotation, ~1.5 here
             public static final double kI = 0;
             public static final double kD = 1;
         }
@@ -58,36 +58,36 @@ public class DriveConstants {
         public static final int kTurnCANID = 6;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(3.595);
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(5.182-0.5*Math.PI);
     }
     public static final class FrontRightModule {
         public static final int kDriveCANID = 3;
-        public static final boolean kDriveInverted = true;
+        public static final boolean kDriveInverted = false;
 
         public static final int kTurnCANID = 4;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.843);
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(1.857);
     }
 
     public static final class BackLeftModule {
         public static final int kDriveCANID = 7;
-        public static final boolean kDriveInverted = false;
+        public static final boolean kDriveInverted = true;
 
         public static final int kTurnCANID = 8;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(1.035);
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.293);
     }
 
     public static final class BackRightModule {
         public static final int kDriveCANID = 9;
-        public static final boolean kDriveInverted = false;
+        public static final boolean kDriveInverted = true;
 
         public static final int kTurnCANID = 2;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(0.0541);
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.944-0.5*Math.PI);
     }
 
     public static final class kBodyMeasures{
