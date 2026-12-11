@@ -10,7 +10,11 @@ import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.LinearVelocity;
 
 public class DriveConstants {
-    public static final LinearVelocity kMaxVel = Units.MetersPerSecond.of(0.5); //real max speed of wheels is 25 f/s
+    //drive is open loop, so this has to be the real wheel speed at 100% duty: vortex free speed through the
+    //gearbox, ~6.9 m/s. it was 0.5, which made every m/s and rad/s command ~14x faster than asked
+    //(and desaturate clamped any spin over ~75 deg/s to full duty)
+    public static final LinearVelocity kMaxVel = Units.MetersPerSecond.of(
+        6784.0 / 60 / DriveMotorConstants.kGearRatio * DriveMotorConstants.kWheelDiameter.in(Units.Meters) * Math.PI);
     public static final AngularVelocity kMaxRotVel = Units.RadiansPerSecond.of(2*Math.PI); //360 deg/s
 
     public static final class GyroscopeConstants {
