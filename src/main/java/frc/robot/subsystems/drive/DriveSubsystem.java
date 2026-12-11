@@ -235,7 +235,7 @@ public class DriveSubsystem extends SubsystemBase{
             SmartDashboard.putNumber(names[i] + "CmdSpeed", mod.getLastCommanded().speedMetersPerSecond);
             SmartDashboard.putNumber(names[i] + "CmdAngle", mod.getLastCommanded().angle.getRadians());
             SmartDashboard.putNumber(names[i] + "ActualVel", mod.getDriveSpeed().in(Units.MetersPerSecond));
-            SmartDashboard.putNumber(names[i] + "ENC", m_swerveModules.get(1).getTurnMotor().getAngle().getDegrees());
+            SmartDashboard.putNumber(names[i] + "ENC", mod.getTurnMotor().getAbsoluteAngle().getDegrees());
         }
 
         m_poser.update(Rotation2d.fromDegrees(m_gyro.getYaw().getValueAsDouble()), getModulePositions());

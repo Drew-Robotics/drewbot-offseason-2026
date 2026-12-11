@@ -11,7 +11,7 @@ import edu.wpi.first.units.measure.LinearVelocity;
 
 public class DriveConstants {
     public static final LinearVelocity kMaxVel = Units.MetersPerSecond.of(0.5); //real max speed of wheels is 25 f/s
-    public static final AngularVelocity kMaxRotVel = Units.RadiansPerSecond.of(Math.PI);
+    public static final AngularVelocity kMaxRotVel = Units.RadiansPerSecond.of(2*Math.PI); //360 deg/s
 
     public static final class GyroscopeConstants {
         public static final int kCanID = 10;
@@ -20,13 +20,31 @@ public class DriveConstants {
     public static final class TurnMotorConstants{
         public static final int kCurrentLimit = 60; //matches the CTRE swerve template steer stator limit
 
-        public static final Angle kPositionConversionFactor = Units.Radians.of(2*Math.PI/5.167);
-        //analog native velocity is V/s, so this is rad/s per V/s (was RotationsPerSecond, which .in(RadiansPerSecond) inflated by 2pi)
-        public static final AngularVelocity kVelocityConversionFactor = Units.RadiansPerSecond.of(2*Math.PI/5);
+        //thrifty output runs 0 to its supply (~5.167V), one module turn. the flex can't read past ~5.0V,
+        //so the top ~10 deg of every turn is a blind band where the analog reads wrong
+        public static final double kAnalogFullScaleVolts = 5.167;
+        //only trust the analog for seeding between these. above the max is the blind band, below the min
+        //is the wrap and the 0V reading the flex gives right after it boots
+        public static final double kAnalogSeedMinVolts = 0.02; //low end reads fine, this just skips the exact 0V right after the flex boots
+        public static final double kAnalogSeedMaxVolts = 4.9;
+
+        //analog volts -> module radians. analog native velocity is V/s, so the same factor gives rad/s
+        public static final Angle kPositionConversionFactor = Units.Radians.of(2*Math.PI/kAnalogFullScaleVolts);
+        public static final AngularVelocity kVelocityConversionFactor = Units.RadiansPerSecond.of(2*Math.PI/kAnalogFullScaleVolts);
+
+        //MK5i steering is 26:1 (the encoder sweep measured the vortex vs thrifty travel at 1.000)
+        public static final double kGearRatio = 26.0;
+        //vortex rotations -> module radians. closed loop runs on this, seeded from the thrifty
+        public static final double kMotorPositionConversionFactor = 2*Math.PI/kGearRatio;
+        //vortex native velocity is RPM
+        public static final double kMotorVelocityConversionFactor = kMotorPositionConversionFactor/60;
 
         public static final class PID {
-            public static final double kP = 1; //duty per module radian. CTRE template kP 100 is V per rotation, ~1.5 here
+            //duty per module radian, on the vortex encoder now. 2 = 0.35 duty at 10 deg of error.
+            //the vortex encoder has no ADC noise, so this can go higher than the analog loop could; tune with TurnTuning
+            public static final double kP = 2;
             public static final double kI = 0;
+            //rev kD is duty per (rad per 1ms loop), so 1 is light damping: 0.01 duty at 10 rad/s
             public static final double kD = 1;
         }
     }
@@ -58,7 +76,8 @@ public class DriveConstants {
         public static final int kTurnCANID = 6;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.795-0.5*Math.PI);
+        //zeroed 12/10 with a straightedge, bevels out. reads 180 at straight to keep the drive inversions valid
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(3.4524);
     }
     public static final class FrontRightModule {
         public static final int kDriveCANID = 3;
@@ -67,7 +86,7 @@ public class DriveConstants {
         public static final int kTurnCANID = 4;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(1.803);
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(1.8072);
     }
 
     public static final class BackLeftModule {
@@ -77,7 +96,7 @@ public class DriveConstants {
         public static final int kTurnCANID = 8;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.162);
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.1649);
     }
 
     public static final class BackRightModule {
@@ -87,7 +106,7 @@ public class DriveConstants {
         public static final int kTurnCANID = 2;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.632-0.5*Math.PI);
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(3.0752);
     }
 
     public static final class kBodyMeasures{
