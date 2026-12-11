@@ -114,6 +114,7 @@ public class TurnMotor {
         // SmartDashboard.putNumber(m_name + "TargetAngle", m_closedLoopController.getSetpoint());
         SmartDashboard.putNumber(m_name + "RawAngle", m_encoder.getPosition());
         SmartDashboard.putNumber(m_name + "Angle", getAngle().getRadians());
+        SmartDashboard.putNumber(m_name + "Degrees", getAngle().getDegrees());
         SmartDashboard.putNumber(m_name + "CommandedVelocity", m_closedLoopController.getSetpoint());
     }
 }

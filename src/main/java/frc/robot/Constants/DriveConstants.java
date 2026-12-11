@@ -20,7 +20,7 @@ public class DriveConstants {
     public static final class TurnMotorConstants{
         public static final int kCurrentLimit = 60; //matches the CTRE swerve template steer stator limit
 
-        public static final Angle kPositionConversionFactor = Units.Radians.of(2*Math.PI/5);
+        public static final Angle kPositionConversionFactor = Units.Radians.of(2*Math.PI/5.167);
         //analog native velocity is V/s, so this is rad/s per V/s (was RotationsPerSecond, which .in(RadiansPerSecond) inflated by 2pi)
         public static final AngularVelocity kVelocityConversionFactor = Units.RadiansPerSecond.of(2*Math.PI/5);
 
@@ -58,7 +58,7 @@ public class DriveConstants {
         public static final int kTurnCANID = 6;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(5.182-0.5*Math.PI);
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.795-0.5*Math.PI);
     }
     public static final class FrontRightModule {
         public static final int kDriveCANID = 3;
@@ -67,7 +67,7 @@ public class DriveConstants {
         public static final int kTurnCANID = 4;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(1.857);
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(1.803);
     }
 
     public static final class BackLeftModule {
@@ -77,7 +77,7 @@ public class DriveConstants {
         public static final int kTurnCANID = 8;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.293);
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.162);
     }
 
     public static final class BackRightModule {
@@ -87,7 +87,7 @@ public class DriveConstants {
         public static final int kTurnCANID = 2;
         public static final boolean kTurnInverted = false;
 
-        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.944-0.5*Math.PI);
+        public static final Rotation2d kOffset = Rotation2d.fromRadians(4.632-0.5*Math.PI);
     }
 
     public static final class kBodyMeasures{

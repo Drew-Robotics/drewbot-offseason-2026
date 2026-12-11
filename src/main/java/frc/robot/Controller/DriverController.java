@@ -1,8 +1,10 @@
 package frc.robot.controller;
 
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.math.geometry.Rotation2d;
 
 public class DriverController extends Controller{
+    private Rotation2d m_driveRot = Rotation2d.fromRadians(0);
+
     public DriverController (int port) {
         super(port);
     }
@@ -22,7 +24,10 @@ public class DriverController extends Controller{
     }
 
     public double getDriveRot() {
-        return Math.atan2(-getRightX(), -getRightY());
+        if(Math.abs(getRightX())>0.1 | Math.abs(getRightY())>0.1) { //only update target rotation if the joystick is being pushed
+            m_driveRot = Rotation2d.fromRadians(Math.atan2(-getRightX(), -getRightY()));
+        }
+        return m_driveRot.getRadians();
     }
 
     public boolean getYButton() {
